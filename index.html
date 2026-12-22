@@ -1,203 +1,184 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
-  <title>Bence Portfolio</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="description" content="">
-  <meta name="keywords" content="html">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <style>
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bence Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800;900&family=Montserrat:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#0c0c0c;--hi:#0f33ff;--line:#282828;--mute:#a0a0a0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:#fff;font:16px/1.7 Montserrat,sans-serif;color-scheme:dark}
+a{color:inherit;text-decoration:none}
+a:focus-visible,input:focus-visible+label{outline:2px solid #fff;outline-offset:3px}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:22px 5vw;background:linear-gradient(var(--bg) 60%,transparent);z-index:5;font-weight:700}
+nav{display:flex;gap:24px;font-size:14px}
+nav a{color:var(--mute);border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:#fff;border-color:var(--hi)}
+section{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;width:min(1000px,90vw);margin:auto;padding:100px 0 50px;position:relative}
+h1,h2{font-weight:900;line-height:1.02;position:relative;z-index:1}
+h1{font-size:clamp(3rem,9vw,6rem)}
+h2{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:40px}
+.rule{height:2px;background:var(--line);margin:36px 0;position:relative;z-index:1}
+.rule::after{content:"";position:absolute;top:-1px;left:0;width:48px;height:4px;background:var(--hi)}
+.intro p{max-width:46ch;color:var(--mute);position:relative;z-index:1}
+.astro{z-index:2;position:absolute;right:-20px;top:50%;transform:translateY(-55%);width:min(460px,48%)}
+.btn{align-self:flex-start;background:var(--hi);padding:12px 26px;font-weight:700;margin-top:28px;position:relative;z-index:1}
+h3{font-size:2rem;font-weight:900;line-height:1.15}
+small{display:block;color:var(--mute);margin:8px 0 24px;font-size:14px}
+@media(max-width:700px){
+.astro{position:static;transform:none;width:min(300px,80%);align-self:center;order:-1}
+header{background:var(--bg)}
+}
+.proj{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;margin-bottom:96px}
+.proj:nth-of-type(even) .media{order:2}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.media>*{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#151515;cursor:zoom-in}
+.media>:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.media>video{grid-column:1/-1;aspect-ratio:16/10;cursor:auto}
+.media>*{object-fit:contain}
+.proj:not(:has(.media>*)){grid-template-columns:1fr}
+.media:empty{display:none}
+.links{display:flex;flex-wrap:wrap;gap:12px}.links .btn{margin-top:16px}
+.note{color:var(--mute);border-left:3px solid var(--hi);padding-left:14px;margin-top:16px}
+.more{list-style:none;padding:0;margin-top:12px}
+.more li{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.more span{color:var(--mute)}
+dialog{margin:auto;border:0;padding:0;background:none}
+dialog::backdrop{background:#000e}
+dialog img{display:block;max-width:92vw;max-height:90vh}
+@media(max-width:700px){.proj,.more li{grid-template-columns:1fr;gap:12px}.proj:nth-of-type(even) .media{order:0}}
+
+/* ---------- sci-fi réteg ---------- */
+:root{--cy:#4fe3ff;--ease:cubic-bezier(.2,.7,.1,1)}
+body{overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60vw 50vh at 85% 10%,#0f33ff33,transparent 70%),radial-gradient(50vw 50vh at 5% 80%,#4fe3ff17,transparent 70%),#05060b}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#progress{position:fixed;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--hi),var(--cy));box-shadow:0 0 12px var(--cy);transform-origin:left;transform:scaleX(0);z-index:9}
+h1,h2,h3{font-family:'Exo 2',Montserrat,sans-serif}
+h1{background:linear-gradient(100deg,#fff 30%,var(--cy) 50%,#6b7dff 60%,#fff 80%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite,rise 1s var(--ease) backwards}
+h2{text-shadow:0 0 30px #0f33ff99}
+header{background:linear-gradient(#05060bee,#05060b00);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);letter-spacing:.08em}
+nav a{border:0;position:relative;transition:color .3s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--cy);box-shadow:0 0 10px var(--cy);transform:scaleX(0);transition:transform .4s var(--ease)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+.rule{animation:grow 1.2s .25s var(--ease) backwards;transform-origin:left}
+.rule::after{background:var(--cy);box-shadow:0 0 14px var(--cy)}
+.intro p{animation:rise 1s .35s var(--ease) backwards}
+.intro .btn{animation:rise 1s .5s var(--ease) backwards}
+.astro{filter:drop-shadow(0 0 45px #0f33ff80);animation:float 7s ease-in-out infinite,fade 1.4s ease backwards}
+.btn{background:linear-gradient(110deg,var(--hi) 40%,#2aa8ff 50%,var(--hi) 60%) 100%/300% 100%;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background-position .6s,filter .3s}
+.btn:hover{background-position:0;filter:brightness(1.2)}
+#projektek{counter-reset:proj}
+.proj{counter-increment:proj;position:relative;padding:28px;margin-bottom:56px;border:1px solid #6b8cff26;background:linear-gradient(140deg,#101634cc,#0a0b12cc);transition:border-color .4s,box-shadow .4s}
+.proj::before{content:"";position:absolute;inset:-1px;pointer-events:none;--c:linear-gradient(var(--cy),var(--cy));background:var(--c) 0 0/28px 2px,var(--c) 0 0/2px 28px,var(--c) 100% 100%/28px 2px,var(--c) 100% 100%/2px 28px;background-repeat:no-repeat}
+.proj::after{content:"// " counter(proj,decimal-leading-zero);position:absolute;top:6px;right:12px;font:600 12px 'Exo 2',monospace;color:var(--cy);opacity:.7;letter-spacing:.2em}
+.proj:hover{border-color:#4fe3ff80;box-shadow:0 0 50px #0f33ff40}
+small{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+small span{border:1px solid #4fe3ff40;background:#4fe3ff0d;color:#bdefff;padding:1px 10px;font-size:12px;border-radius:2px}
+.media>*{background:#05060b;transition:transform .5s var(--ease),box-shadow .5s,filter .5s;animation:fade .8s ease}
+.media>img:hover{transform:scale(1.025);box-shadow:0 0 24px #4fe3ff55;filter:brightness(1.12)}
+.note{border-color:var(--cy)}
+dialog[open]{animation:zoom .35s var(--ease)}
+dialog::backdrop{background:#02030aee;backdrop-filter:blur(6px)}
+.reveal{opacity:0;translate:0 60px;scale:.97;filter:blur(8px)}
+.reveal{transition:opacity .9s var(--ease),translate .9s var(--ease),scale .9s var(--ease),filter .9s var(--ease),border-color .4s,box-shadow .4s}
+.reveal.in{opacity:1;translate:0 0;scale:1;filter:none}
+@keyframes rise{from{opacity:0;translate:0 30px;filter:blur(8px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes zoom{from{opacity:0;scale:.9}}
+@keyframes float{50%{translate:0 -18px}}
+@keyframes shine{to{background-position:-250% 0}}
+@media(max-width:700px){.proj{padding:26px 16px 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;translate:none;scale:1;filter:none}}
+
+/* ---------- kapcsolat ---------- */
+.contact{text-align:center;align-items:center;isolation:isolate;padding-bottom:140px}
+.contact h2{margin-bottom:8px}
+.contact .lead{color:var(--mute);margin-bottom:44px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%}
+.card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 18px;border:1px solid #6b8cff33;background:linear-gradient(160deg,#121a40cc,#090a12cc);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);transition:border-color .3s,background-color .3s,filter .3s}
+.card svg{width:34px;height:34px;fill:none;stroke:var(--cy);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #4fe3ff99);transition:scale .4s var(--ease)}
+.card small{display:block;margin:6px 0 0;letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.card b{font-size:15px;overflow-wrap:anywhere}
+a.card:hover{border-color:var(--cy);filter:brightness(1.3)}
+a.card:hover svg{scale:1.2}
+a.card:focus-visible{outline-offset:-4px}
+.horizon{position:absolute;z-index:-1;left:50%;bottom:0;translate:-50% 0;width:100vw;height:36%;overflow:hidden;pointer-events:none}
+.horizon::before{content:"";position:absolute;left:50%;top:110px;translate:-50% 0;width:max(180vw,900px);aspect-ratio:1;border-radius:50%;border-top:2px solid var(--cy);background:radial-gradient(circle at 50% 0,#0f33ff66,#05060b 18%);box-shadow:0 -10px 60px #0f33ff99,inset 0 12px 40px #4fe3ff44;animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 -18px 90px #0f33ffcc,inset 0 18px 50px #4fe3ff66}}
+@media(max-width:700px){.cards{grid-template-columns:1fr}.card{padding:22px 16px}.horizon{height:22%}}
+</style>
 </head>
 <body>
-  
-<div class="device-notification">
-  <a class="device-notification--logo" href="#0">
-    <img src="assets/img/logo.png" alt="Global">
-    <p>Kezdőlap</p>
-  </a>
-  <p class="device-notification--message">Ez a képernyő nem támogatott elnézést!</p>
+<canvas id="stars" aria-hidden="true"></canvas><div id="progress"></div>
+<header><a href="#kezdolap">BENCE</a><nav><a href="#kezdolap">Kezdőlap</a><a href="#projektek">Projektek</a><a href="#kapcsolat">Kapcsolat</a></nav></header>
+<section id="kezdolap" class="intro">
+<h1>Bence<br>portfóliója</h1>
+<div class="rule"></div>
+<p>Programtervező informatikus szakon tanulok a Nyíregyházi Egyetemen. Előtte Mátészalkán, a Gépészeti iskolában érettségiztem és szereztem informatikai szakmát. Itthon Arduino és ESP32 projekteket építek.</p>
+<a class="btn" href="#projektek">Projektjeim</a>
+<img class="astro" src="assets/img/introduction-visual.png" alt="">
+</section>
+<section id="projektek"><h2>Projektjeim</h2>
+<article class="proj" data-s="jarvis"><div class="media"></div><div><h3>Jarvis</h3><small>Python, Home Assistant, AI</small><p>Magyarul is tudó AI asszisztens, Home Assistanttal összekötve. Vezérli a számítógépet, 3D modelleket jelenít meg és zenét játszik.</p></div></article>
+<article class="proj" data-s="dashboard"><div class="media"></div><div><h3>Ajtóérzékelő és dashboard</h3><small>ESP32, 4" érintőkijelző, relé, IR, Arduino Cloud, Home Assistant</small><p>Érintőkijelzős vezérlőpanel: két fizikai lámpát, két lámpát Arduino Cloudon, egy LED-et pedig Home Assistanton keresztül kapcsol. Hangerőt szabályoz, a zene oldalon dalszöveg is megjelenik, és PC-s program is tartozik hozzá. Játék módban ajtónyitáskor lenémítja a Discordot.</p></div></article>
+<article class="proj" data-s="lampa"><div class="media"></div><div><h3>Lámpa</h3><small>ESP, Arduino Cloud, iOS</small><p>Két lámpa a fejem felett, amelyek Arduino Cloudon keresztül kommunikálnak a kijelzővel, és iOS-ről is vezérelhetők.</p></div></article>
+<article class="proj" data-s="kajto"><div class="media"></div><div><h3>Ajtónyitó</h3><small>ESP32, RFID, keypad, web, MQTT</small><p>Egy kisajtó automatizálása többféle nyitási móddal: RFID, jelkód, webes felület és MQTT. Sötétben lámpát kapcsol, és egy másik ESP-ről is vezérelhető.</p><p class="note">Az ESP lábai nem voltak elegek minden alkatrészhez, ezt bővítőmodulokkal oldottam meg. Ma OLED vagy érintőkijelzővel építeném.</p></div></article>
+<article class="proj" data-s="locsolo"><div class="media"></div><div><h3>Locsi öntözésvezérlő</h3><small>ESP32-S3, 8 relé, saját PCB, PHP, MQTT, PWA</small><p>8 zónás okos kerti öntözés felhőből vagy helyi módban, ütemezéssel és kézi indítással. Az időjárás alapján módosítja a napi tervet, naptárral zónák hagyhatók ki, push értesítést küld, és Gemini alapú AI asszisztense is van, amely megerősítés nélkül nem indít locsolást.</p><p class="note">Fejlesztés alatt van hozzá egy nyomás alapú szivattyúvezérlés.</p><p class="links"><a class="btn" href="https://slocsi.hu/ss" target="_blank" rel="noopener">Bemutató oldal</a> <a class="btn" href="https://slocsi.hu/ss/dem.html" target="_blank" rel="noopener">Demó kipróbálása</a></p></div></article>
+<article class="proj" data-s="arm"><div class="media"></div><div><h3>Robot kéz</h3><small>ESP32, 3D nyomtatás, Szervó</small><p>Webes vezérlést kapott.</p></div></article>
+<article class="proj" data-s="tuzijatek"><div class="media"></div><div><h3>Tűzijáték kilövő</h3><small>ESP32, ESP-NOW, MOSFET, Flask</small><p>Kétrészes távoli indító (adó és vevő), MOSFET-ekkel kapcsolt nikrómszálas gyújtással. Az adó COM porton kommunikál egy PC-s programmal, ahonnan szintén beállítható. A program helyi webes felületen online rádiót streamel és visszaszámlálót indít.</p></div></article>
+<article class="proj" data-s="radio"><div class="media"></div><div><h3>Internetrádió és NYÁK</h3><small>ESP, YoRadio, PCB</small><p>A régi erősítő nem fogta tisztán az adásokat, az internetrádió viszont recsegésmentes. Saját NYÁK köti össze a dekódert, a forgatógombot és a kijelzőt az ESP-vel.</p><p class="note">A legtöbb idő a NYÁK tervezése és gyártatása volt, eddig 10 példány készült.</p></div></article>
+<article class="proj" data-s="p1"><div class="media"></div><div><h3>P1 okosmérő</h3><small>ESP, P1, MQTT</small><p>Az okos villanyóra P1 portjáról kiolvasott adatok MQTT-n továbbítva.</p></div></article>
+<article class="proj" data-s="pc"><div class="media"></div><div><h3>PC-távirányító</h3><small>Python, Flask, web</small><p>Telefonos webes vezérlő a számítógéphez.</p></div></article>
+<h3>Továbbiak</h3><ul class="more"><li><b>Okos kávégép</b><span>Jura Impressa F90 felokosítása ESP-vel. Folyamatban.</span></li></ul></section>
+<dialog id="box"><img alt=""></dialog>
+<section id="kapcsolat" class="contact"><h2>Kapcsolat</h2>
+<p class="lead">Kérdésed van valamelyik projektről? Írj vagy hívj.</p>
+<div class="cards">
+<a class="card" href="mailto:bence0405211@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><small>E-mail</small><b>bence0405211@gmail.com</b></a>
+<a class="card" href="tel:+36307037594"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><small>Telefon</small><b>+36 30 703 7594</b></a>
+<div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><small>Helyszín</small><b>Magyarország</b></div>
 </div>
+<div class="horizon" aria-hidden="true"></div>
+</section>
+<script>
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('section').forEach(s=>o.observe(s));
 
-<div class="perspective effect-rotate-left">
-  <div class="container"><div class="outer-nav--return"></div>
-    <div id="viewport" class="l-viewport">
-      <div class="l-wrapper">
-        <header class="header">
-          <a class="header--logo" href="#0">
-            <p>Bence</p>
-          </a>
-          <div class="header--nav-toggle">
-            <span></span>
-          </div>
-        </header>
-        <nav class="l-side-nav">
-          <ul class="side-nav">
-            <li class="is-active"><span>Kezdőlap</span></li>
-            <li><span>Nyelvek</span></li>
-            <li><span>Projektek</span></li>
-            <li><span>Kapcsolat</span></li>
-          </ul>
-        </nav>
-        <ul class="l-main-content main-content">
-          <li class="l-section section section--is-active">
-            <div class="intro">
-              <div class="intro--banner">
-                <h1>Megszerzett és<br>folyamatban <br>lévő végzettségek</h1>
-                <img src="assets/img/introduction-visual.png" alt="Welcome">
-              </div>
-              <div class="intro--options">
-                <a href="#0">
-                  <h3>Mátészalka &amp; Gépészeti</h3>
-                  <p>Jelenleg itt tanulok 4. évfolyamban informatika szakot. <br>Az iskola álltal egyszer voltam a Debreceni Egyetem csapat programozó versenyen, helyezést nem értünk el.</p>
-                </a>
-              </div>
-            </div>
-          </li>
-          <li class="l-section section">
-            <div class="work">
-              <h2>Elkezdett nyelvek</h2>
-              <div class="work--lockup">
-                <ul class="slider">
-                  <li class="slider--item slider--item-left">
-                    <a href="#0">
-                      <div class="slider--item-image">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1200px-Python-logo-notext.svg.png" alt="">
-                      </div>
-                      <p class="slider--item-title">Python</p>
-                      <p class="slider--item-description">Az iskolában ismerkedtem meg vele, a nyelt tetszik de még szeretnék benne fejlődni.</p>
-                    </a>
-                  </li>
-                  <li class="slider--item slider--item-center">
-                    <a href="#0">
-                      <div class="slider--item-image">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2eQmZCgu_rvA9d91x5uUy5U7lCFdTgbf3eQ&s" alt="">
-                      </div>
-                      <p class="slider--item-title">C#</p>
-                      <p class="slider--item-description">Az iskolában ismerkedtem meg vele, a nyelv nem igazán tetszik és nem is szeretnék vele dolgozni.</p>
-                    </a>
-                  </li>
-                  <li class="slider--item slider--item-right">
-                    <a href="#0">
-                      <div class="slider--item-image">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Lua-Logo.svg/1200px-Lua-Logo.svg.png" alt="">
-                      </div>
-                      <p class="slider--item-title">Lua</p>
-                      <p class="slider--item-description">A fivem szerverem fejlesztése közben ismertem meg (GTA5 Rp szerver), a nyelv tetszik és több egyedi scriptet is írtam. </p>
-                    </a>
-                  </li>
-                  <li class="slider--item">
-                    <a href="#0">
-                      <div class="slider--item-image">
-                        <img src="https://media.licdn.com/dms/image/v2/D4D0BAQED3NyjmcLYFw/company-logo_200_200/company-logo_200_200/0/1680507150858/phpnet_logo?e=2147483647&v=beta&t=39VmxMpksgJnn0n1w4xp7y7Tt-HYJK3PPwa6A4lgiWw" alt="">
-                      </div>
-                      <p class="slider--item-title">PHP</p>
-                      <p class="slider--item-description">A fivem szerverem fejlesztése közben ismertem meg majd iskolában is.</p>
-                    </a>
-                  </li>
-                  <li class="slider--item">
-                    <a href="#0">
-                      <div class="slider--item-image">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWKzatRycOgo-nz-ikRtisQebkaXjhzXClyQ&s" alt="">
-                      </div>
-                      <p class="slider--item-title">HTML</p>
-                      <p class="slider--item-description">Az iskolában ismertem meg.</p>
-                    </a>
-                  </li>
-                  <li class="slider--item">
-                    <a href="#0">
-                      <div class="slider--item-image">
-                        <img src="https://images.javatpoint.com/csspages/images/css-tutorial.png" alt="">
-                      </div>
-                      <p class="slider--item-title">CSS</p>
-                      <p class="slider--item-description">Az iskolában ismertem meg.</p>
-                    </a>
-                  </li>
-                  <li class="slider--item">
-                    <a href="#0">
-                      <div class="slider--item-image">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/1200px-Unofficial_JavaScript_logo_2.svg.png" alt="">
-                      </div>
-                      <p class="slider--item-title">JS</p>
-                      <p class="slider--item-description">Az iskolában ismertem meg.</p>
-                    </a>
-                  </li>
-                  <li class="slider--item">
-                    <a href="#0">
-                      <div class="slider--item-image">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8KQW_PcmefMM8IO05osReJCfY9mD5hvBqtw&s" alt="">
-                      </div>
-                      <p class="slider--item-title">INO</p>
-                      <p class="slider--item-description">Az idők során egyre több projektet csináltam benne és itthon ismerkedtem meg vele.</p>
-                    </a>
-                  </li>
-                </ul>
-               
-                <div class="slider--prev">
-                  <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-                  viewBox="0 0 150 118" style="enable-background:new 0 0 150 118;" xml:space="preserve">
-                  <g transform="translate(0.000000,118.000000) scale(0.100000,-0.100000)">
-                    <path d="M561,1169C525,1155,10,640,3,612c-3-13,1-36,8-52c8-15,134-145,281-289C527,41,562,10,590,10c22,0,41,9,61,29
-                    c55,55,49,64-163,278L296,510h575c564,0,576,0,597,20c46,43,37,109-18,137c-19,10-159,13-590,13l-565,1l182,180
-                    c101,99,187,188,193,199c16,30,12,57-12,84C631,1174,595,1183,561,1169z"/>
-                  </g>
-                  </svg>
-                </div>
-                <div class="slider--next">
-                  <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 150 118" style="enable-background:new 0 0 150 118;" xml:space="preserve">
-                  <g transform="translate(0.000000,118.000000) scale(0.100000,-0.100000)">
-                    <path d="M870,1167c-34-17-55-57-46-90c3-15,81-100,194-211l187-185l-565-1c-431,0-571-3-590-13c-55-28-64-94-18-137c21-20,33-20,597-20h575l-192-193C800,103,794,94,849,39c20-20,39-29,61-29c28,0,63,30,298,262c147,144,272,271,279,282c30,51,23,60-219,304C947,1180,926,1196,870,1167z"/>
-                  </g>
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="l-section section">
-            <div class="about">
-              <div class="about--banner">
-                <h2>Elkezdett<br>Arduinos<br>Projekteim</h2>
-                <img src="assets/img/about-visual.png" alt="About Us">
-              </div>
-              <div class="about--options">
-                <a href="https://sites.google.com/view/ajt-nyit/ajt%C3%B3-nyit%C3%B3">
-                  <h3>Arduino projektek</h3>
-                </a>
-              </div>
-            </div>
-          </li>
-          <li class="l-section section">
-            <div class="contact">
-              <div class="contact--lockup">
-                <div class="modal">
-                  <div class="modal--information">
-                    <p>Magyarország, Csenger</p>
-                    <a href="mailto:bence0405211@gmail.com">bence0405211@gmail.com</a>
-                    <a href="tel:+06307037594">+06 30 703 7594</a>
-                  </div>
-                  <ul class="modal--options">
-                    <li><a href="mailto:bence0405211@gmail.com">Email írás</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <ul class="outer-nav">
-    <li class="is-active">Kezdőlap</li>
-    <li>Nyelvek</li>
-    <li>Projektek</li>
-    <li>Kapcsolat</li>
-  </ul>
-</div>
+const box=document.getElementById('box');box.onclick=()=>box.close();
+// Fájlnév: assets/projects/<data-s>-<sorszám>.<kiterjesztés>, pl. radio-6.jpg
+const IMG=['jpg','JPG','jpeg','png']; // sorban próbálja, az első találat számít
+const MAX_GAP=4; // ennyi egymás utáni hiányzó sorszám után áll le a keresés
+function load(src,alt){return new Promise(done=>{
+if(src.endsWith('.mp4')){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';
+v.onloadedmetadata=()=>done(v);v.onerror=()=>done(null);v.src=src}
+else{const im=new Image();im.alt=alt;im.onload=()=>{im.onclick=()=>{box.firstElementChild.src=im.src;box.showModal()};done(im)};im.onerror=()=>done(null);im.src=src}})}
+document.querySelectorAll('.proj').forEach(async p=>{const m=p.querySelector('.media'),name=p.querySelector('h3').textContent;
+for(let i=1,miss=0;miss<MAX_GAP;i++){
+const base=`assets/projects/${p.dataset.s}-${i}.`;
+const image=async()=>{for(const x of IMG){const el=await load(base+x,name+' '+i);if(el)return el}};
+const found=(await Promise.all([image(),load(base+'mp4')])).filter(Boolean);
+miss=found.length?0:miss+1;m.append(...found)}});
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
-<script>window.jQuery || document.write('<script src="assets/js/vendor/jquery-2.2.4.min.js"><\/script>')</script>
-<script src="assets/js/functions-min.js"></script>
+// címkék külön "chipekbe"
+document.querySelectorAll('.proj small').forEach(t=>t.replaceChildren(...t.textContent.split(',').map(x=>Object.assign(document.createElement('span'),{textContent:x.trim()}))));
+// beúszás görgetéskor
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.proj,h2,h3:not(.proj h3),.more,.contact .lead,.card').forEach(el=>{el.classList.add('reveal');rv.observe(el)});
+// csillagos háttér és görgetésjelző
+const cv=document.getElementById('stars'),cx=cv.getContext('2d'),bar=document.getElementById('progress');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,stars=[],shot;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:Math.min(220,W*H/6000)},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.9+.1}));if(still)draw(0)}
+function draw(t){cx.clearRect(0,0,W,H);
+for(const s of stars){const y=((s.y-scrollY*s.z*.25-t*.004*s.z)%H+H)%H;cx.globalAlpha=.35+.5*s.z*(.7+.3*Math.sin(t*.002+s.x));cx.fillStyle=s.z>.8?'#8feaff':'#fff';cx.fillRect(s.x,y,s.z*2,s.z*2)}
+if(!still){if(!shot&&Math.random()<.003)shot={x:Math.random()*W,y:Math.random()*H*.5,a:1};
+if(shot){cx.globalAlpha=shot.a;cx.strokeStyle='#8feaff';cx.beginPath();cx.moveTo(shot.x,shot.y);cx.lineTo(shot.x-90,shot.y-35);cx.stroke();shot.x+=11;shot.y+=4.3;shot.a-=.018;if(shot.a<=0)shot=null}
+requestAnimationFrame(draw)}}
+addEventListener('resize',resize);resize();if(!still)requestAnimationFrame(draw);
+addEventListener('scroll',()=>{bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight||1)})`},{passive:true});
+</script>
 </body>
 </html>
