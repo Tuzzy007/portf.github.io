@@ -236,7 +236,7 @@ const MAX_GAP=4; // ennyi egymás utáni hiányzó sorszám után áll le a kere
 function load(src,alt){return new Promise(done=>{
 if(src.endsWith('.mp4')){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';
 v.onloadedmetadata=()=>done(v);v.onerror=()=>done(null);v.src=src}
-else{const im=new Image();im.alt=alt;im.loading='lazy';im.decoding='async';im.onload=()=>{im.onclick=()=>{const imgs=[...document.querySelectorAll('.media img')];let i=imgs.indexOf(im);const show=()=>{box.querySelector('img').src=imgs[i].src;box.querySelector('img').alt=imgs[i].alt};box.querySelector('.prev').onclick=e=>{e.stopPropagation();i=(i-1+imgs.length)%imgs.length;show()};box.querySelector('.next').onclick=e=>{e.stopPropagation();i=(i+1)%imgs.length;show()};show();box.showModal()};done(im)};im.onerror=()=>done(null);im.src=src}})}
+else{const im=new Image();im.alt=alt;im.loading='eager';im.decoding='async';im.onload=()=>{im.onclick=()=>{const imgs=[...document.querySelectorAll('.media img')];let i=imgs.indexOf(im);const show=()=>{box.querySelector('img').src=imgs[i].src;box.querySelector('img').alt=imgs[i].alt};box.querySelector('.prev').onclick=e=>{e.stopPropagation();i=(i-1+imgs.length)%imgs.length;show()};box.querySelector('.next').onclick=e=>{e.stopPropagation();i=(i+1)%imgs.length;show()};show();box.showModal()};done(im)};im.onerror=()=>done(null);im.src=src}})}
 document.querySelectorAll('.proj').forEach(async p=>{const m=p.querySelector('.media'),name=p.querySelector('h3').textContent;
 for(let i=1,miss=0;miss<MAX_GAP;i++){
 const base=`assets/projects/${p.dataset.s}-${i}.`;
