@@ -202,15 +202,15 @@ dialog .prev{left:18px}dialog .next{right:18px}
 </section>
 <section id="projektek"><p class="eyebrow">Válogatott munkák</p><h2>Projektjeim</h2><p class="section-lead">Valós problémákra épített eszközök: öntözésvezérlés, okosotthon, saját NYÁK-tervek és webes felületek.</p>
 <article class="proj featured" data-s="locsolo" data-cat="okosotthon hardver web"><div class="media"></div><div><span class="badge">Kiemelt projekt</span><h3>Locsi öntözésvezérlő</h3><small>ESP32-S3, 8 relé, saját PCB, PHP, MQTT, PWA</small><p>8 zónás okos kerti öntözés felhőből vagy helyi módban, ütemezéssel és kézi indítással. Az időjárás alapján módosítja a napi tervet, naptárral zónák hagyhatók ki, push értesítést küld, és Gemini alapú AI asszisztense is van, amely megerősítés nélkül nem indít locsolást.</p><p class="note">Fejlesztés alatt van hozzá egy nyomás alapú szivattyúvezérlés.</p><p class="links"><a class="btn" href="https://slocsi.hu/ss" target="_blank" rel="noopener">Bemutató oldal</a> <a class="btn" href="https://slocsi.hu/ss/dem.html" target="_blank" rel="noopener">Demó kipróbálása</a></p></div></article>
-<article class="proj" data-s="dashboard" data-cat="okosotthon hardver"><div class="media"></div><div><h3>Ajtóérzékelő és dashboard</h3><small>ESP32, 4" érintőkijelző, relé, IR, Arduino Cloud, Home Assistant</small><p>Érintőkijelzős vezérlőpanel: két fizikai lámpát, két lámpát Arduino Cloudon, egy LED-et pedig Home Assistanton keresztül kapcsol. Hangerőt szabályoz, a zene oldalon dalszöveg is megjelenik, és PC-s program is tartozik hozzá. Játék módban ajtónyitáskor lenémítja a Discordot.</p></div></article>
+<article class="proj" data-s="dashboard" data-cat="okosotthon hardver"><div class="media"></div><div><h3>Ajtóérzékelő és dashboard</h3><small>ESP32, érintőkijelző, relé, MQTT, Arduino Cloud, Home Assistant, REST API, OTA</small><p>ESP32 alapú érintőkijelzős dashboard az ajtó mellett. Négy lámpát vezérel relével és Arduino Cloudon keresztül, emellett zeneoldalt, dalszöveget, albumborítót, alkalmazásonkénti hangerőt, LED-színvezérlést és számítógépablak-tükrözést is megjelenít.</p><p>A reed ajtóérzékelő állapotát naplózza és Home Assistantba küldi, nyitáskor lámpát kapcsolhat, a kisajtó kinyitásakor pedig teljes képernyős riasztást mutat. A hozzá tartozó Python program a Windows hangerejét és az egyes alkalmazások hangerejét kezeli, így játék közben például a Discord külön is lenémítható. MQTT, REST API, webes felület és OTA-frissítés is része a rendszernek.</p></div></article>
 <article class="proj" data-s="kajto" data-cat="okosotthon hardver"><div class="media"></div><div><h3>Ajtónyitó</h3><small>ESP32, RFID, keypad, web, MQTT</small><p>Egy kisajtó automatizálása többféle nyitási móddal: RFID, jelkód, webes felület és MQTT. Sötétben lámpát kapcsol, és egy másik ESP-ről is vezérelhető.</p><p class="note">Az ESP lábai nem voltak elegek minden alkatrészhez, ezt bővítőmodulokkal oldottam meg. Ma OLED vagy érintőkijelzővel építeném.</p></div></article>
 <article class="proj" data-s="jarvis" data-cat="ai web okosotthon"><div class="media"></div><div><h3>Jarvis</h3><small>Python, Home Assistant, AI</small><p>Magyarul is tudó AI asszisztens, Home Assistanttal összekötve. A számítógépet és az otthoni eszközöket egy felületről vezérli, 3D modelleket jelenít meg, és zenét is játszik. A projektben a nyelvi modell, a PC-s vezérlés és az okosotthon-eszközök kapcsolódnak össze.</p></div></article>
 <article class="proj" data-s="arm" data-cat="hardver web"><div class="media"></div><div><h3>Robot kéz</h3><small>ESP32, 3D nyomtatás, Szervó</small><p>3D nyomtatott robotkéz, amelynek szervóit ESP32 mozgatja. A kéz webes felületről vezérelhető, így külön program telepítése nélkül, böngészőből lehet irányítani.</p><p class="note">A projektben a mechanika, a 3D nyomtatás, a szervóvezérlés és a webes felület találkozik.</p></div></article>
 <article class="proj" data-s="radio" data-cat="hardver"><div class="media"></div><div><h3>Internetrádió és NYÁK</h3><small>ESP, YoRadio, PCB</small><p>A régi erősítő nem fogta tisztán az adásokat, az internetrádió viszont recsegésmentes. Saját NYÁK köti össze a dekódert, a forgatógombot és a kijelzőt az ESP-vel.</p><p class="note">A legtöbb idő a NYÁK tervezése és gyártatása volt, eddig 10 példány készült.</p></div></article>
 <article class="proj" data-s="p1" data-cat="okosotthon hardver"><div class="media"></div><div><h3>P1 okosmérő</h3><small>ESP, P1, MQTT</small><p>Az okos villanyóra P1 portjáról kiolvasott energiaadatokat ESP továbbítja MQTT-n, így azok az otthoni rendszerben megjeleníthetők és feldolgozhatók.</p></div></article>
-<article class="proj" data-s="pc" data-cat="web"><div class="media"></div><div><h3>PC-távirányító</h3><small>Python, Flask, web</small><p>Telefonos webes vezérlő a számítógéphez: a PC funkciói böngészőből, külön alkalmazás telepítése nélkül érhetők el.</p></div></article>
+<article class="proj" data-s="pc" data-cat="web"><div class="media"></div><div><h3>PC-távirányító</h3><small>Python, Flask, web</small><p>Python és Flask alapú telefonos távirányító Windows számítógéphez. Böngészőből állítható a rendszerhangerő, vezérelhető a lejátszás, használható egérpadként és billentyűzetként, valamint programok és rendszerfunkciók is indíthatók vele.</p><p>A lejátszás állapotát háttérfolyamat figyeli, ezért a felület gyorsan frissül, külön alkalmazás telepítése nélkül.</p></div></article>
 <article class="proj" data-s="lampa" data-cat="okosotthon hardver"><div class="media"></div><div><h3>Lámpa</h3><small>ESP, Arduino Cloud, iOS</small><p>Két ESP-vezérelt lámpa a fejem felett. Arduino Cloudon keresztül kommunikálnak az érintőkijelzős dashboarddal, és iOS-ről is kapcsolhatók.</p></div></article>
-<article class="proj" data-s="tuzijatek" data-cat="hardver web"><div class="media"></div><div><h3>Tűzijáték kilövő</h3><small>ESP32, ESP-NOW, MOSFET, Flask</small><p>Kétrészes távoli indító (adó és vevő), MOSFET-ekkel kapcsolt nikrómszálas gyújtással. Az adó COM porton kommunikál egy PC-s programmal, ahonnan szintén beállítható. A program helyi webes felületen online rádiót streamel és visszaszámlálót indít.</p></div></article>
+<article class="proj" data-s="tuzijatek" data-cat="hardver web"><div class="media"></div><div><h3>Tűzijáték kilövő</h3><small>ESP32, ESP-NOW, érintőkijelző, WebSocket, MOSFET, Flask, PWM</small><p>Kétrészes, háromcsatornás ESP32 indítórendszer érintőkijelzős vezérlővel és ESP-NOW rádiókapcsolattal. A vevő visszajelzi az akkufeszültséget, a jelerősséget, a kulcsos kapcsoló állapotát és csatornánként a gyújtószál folytonosságát.</p><p>Csak kibiztosítva indítható, kapcsolatvesztéskor automatikusan leszerel, a gyújtóimpulzus pedig PWM-mel állítható. A Flask alkalmazás visszaszámlálót, adminfelületet és szinkronizált rádiót ad hozzá; az indítási időpont a vevőre is átküldhető, így az önállóan is végre tudja hajtani az indítást.</p></div></article>
 <h3>Továbbiak</h3><ul class="more"><li><b>Okos kávégép</b><span>Jura Impressa F90 felokosítása ESP-vel, hogy a kávégép állapota és vezérlése az okosotthon része legyen. Folyamatban.</span></li></ul></section>
 <dialog id="box" aria-label="Nagyított projektkép"><button type="button" aria-label="Bezárás">×</button><button type="button" class="nav prev" aria-label="Előző kép">‹</button><img alt=""><button type="button" class="nav next" aria-label="Következő kép">›</button></dialog>
 <section id="kapcsolat" class="contact"><h2>Kapcsolat</h2>
@@ -230,19 +230,36 @@ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document
 document.querySelectorAll('section').forEach(s=>o.observe(s));
 
 const box=document.getElementById('box');box.onclick=e=>{if(e.target===box)box.close()};
-// Fájlnév: assets/projects/<data-s>-<sorszám>.<kiterjesztés>, pl. radio-6.jpg
-const IMG=['jpg','JPG','jpeg','png']; // sorban próbálja, az első találat számít
-const MAX_GAP=4; // ennyi egymás utáni hiányzó sorszám után áll le a keresés
-function load(src,alt){return new Promise(done=>{
-if(src.endsWith('.mp4')){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';
-v.onloadedmetadata=()=>done(v);v.onerror=()=>done(null);v.src=src}
-else{const im=new Image();im.alt=alt;im.loading='eager';im.decoding='async';im.onload=()=>{im.onclick=()=>{const imgs=[...document.querySelectorAll('.media img')];let i=imgs.indexOf(im);const show=()=>{box.querySelector('img').src=imgs[i].src;box.querySelector('img').alt=imgs[i].alt};box.querySelector('.prev').onclick=e=>{e.stopPropagation();i=(i-1+imgs.length)%imgs.length;show()};box.querySelector('.next').onclick=e=>{e.stopPropagation();i=(i+1)%imgs.length;show()};show();box.showModal()};done(im)};im.onerror=()=>done(null);im.src=src}})}
-document.querySelectorAll('.proj').forEach(async p=>{const m=p.querySelector('.media'),name=p.querySelector('h3').textContent;
-for(let i=1,miss=0;miss<MAX_GAP;i++){
-const base=`assets/projects/${p.dataset.s}-${i}.`;
-const image=async()=>{for(const x of IMG){const el=await load(base+x,name+' '+i);if(el)return el}};
-const found=(await Promise.all([image(),load(base+'mp4')])).filter(Boolean);
-miss=found.length?0:miss+1;m.append(...found)}});
+// Projektmédia: közvetlen fájllista, nincs találgatás és felesleges 404-es kérés
+const MEDIA={
+locsolo:['locsolo-1.jpg','locsolo-2.jpg','locsolo-3.jpg','locsolo-4.jpg','locsolo-5.jpg'],
+dashboard:['dashboard-1.jpg','dashboard-2.jpg','dashboard-3.jpg','dashboard-4.jpg','dashboard-5.jpg'],
+kajto:['kajto-1.jpg','kajto-2.jpg','kajto-3.jpg'],
+jarvis:['jarvis-1.mp4'],
+arm:['arm-1.jpg','arm-2.mp4','arm-3.jpg','arm-4.jpg'],
+radio:['radio-1.jpg','radio-5.jpg'],
+p1:['p1-1.jpg','p1-2.jpg'],
+pc:['pc-1.jpg','pc-2.jpg','pc-3.jpg','pc-4.jpg'],
+lampa:['lampa-1.jpg'],
+tuzijatek:['tuzijatek-1.mp4','tuzijatek-2.jpg','tuzijatek-3.jpg']};
+const POSTER={'arm-2.mp4':'arm-1.jpg','tuzijatek-1.mp4':'tuzijatek-2.jpg'};
+document.querySelectorAll('.proj').forEach(p=>{
+const m=p.querySelector('.media'),name=p.querySelector('h3').textContent;
+(MEDIA[p.dataset.s]||[]).forEach((file,i)=>{
+const src='assets/projects/'+file;
+if(file.endsWith('.mp4')){
+const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=src;
+if(POSTER[file])v.poster='assets/projects/'+POSTER[file];
+v.setAttribute('aria-label',name+' videó');m.append(v);
+}else{
+const im=document.createElement('img');im.src=src;im.alt=name+' '+(i+1)+'. kép';im.loading='lazy';im.decoding='async';
+im.onclick=()=>{const imgs=[...document.querySelectorAll('.media img')];let j=imgs.indexOf(im);
+const show=()=>{box.querySelector('img').src=imgs[j].src;box.querySelector('img').alt=imgs[j].alt};
+box.querySelector('.prev').onclick=e=>{e.stopPropagation();j=(j-1+imgs.length)%imgs.length;show()};
+box.querySelector('.next').onclick=e=>{e.stopPropagation();j=(j+1)%imgs.length;show()};
+show();box.showModal()};
+m.append(im);
+}});});
 
 // címkék külön "chipekbe"
 document.querySelectorAll('.proj small').forEach(t=>t.replaceChildren(...t.textContent.split(',').map(x=>Object.assign(document.createElement('span'),{textContent:x.trim()}))));
